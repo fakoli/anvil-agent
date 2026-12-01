@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anvil-agent-server"
+version = "0.3.0"
+description = "Standalone Anvil Agent gateway, MCP memomind_glasses bridge, and real-time STT/LLM router."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+anvil-agent-server = "anvil_agent_server.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["anvil_agent_server*"]

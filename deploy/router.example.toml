@@ -1,0 +1,24 @@
+# Example real-time STT and LLM capability router configuration for Anvil Agent.
+# Maps explicit route IDs to any OpenAI-compatible STT or LLM backend
+# (Parakeet, Faster-Whisper, Speaches, Ollama, vLLM, llama.cpp, SGLang, or cloud APIs).
+
+[router]
+listen_host = "0.0.0.0"
+allow_container_bind = true
+listen_port = 8000
+client_token_env = "AGENT_ROUTER_TOKEN"
+default_audio_route = "stt-fast"
+timeout_seconds = 60
+
+[router.audio_routes.stt-fast]
+# Replace with your OpenAI-compatible /v1/audio/transcriptions backend.
+upstream_url = "http://host.docker.internal:30110"
+model = "whisper-1"
+protocol = "openai-multipart"
+# api_key_env = "STT_UPSTREAM_KEY"
+
+[router.chat_routes.assistant-llm]
+# Replace with your OpenAI-compatible /v1/chat/completions backend (e.g. Ollama/vLLM/llama.cpp).
+upstream_url = "http://host.docker.internal:11434"
+model = "qwen2.5:7b-instruct"
+# api_key_env = "LLM_UPSTREAM_KEY"

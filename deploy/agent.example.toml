@@ -1,0 +1,43 @@
+# Example Anvil Agent gateway configuration.
+# Connects MemoMind One glasses and MCP agents (/mcp) to your real-time STT router
+# and one or more agent backends (openai-chat, hermes-api, or pi-web).
+
+[agent]
+listen_host = "0.0.0.0"
+allow_container_bind = true
+listen_port = 8792
+
+router_url = "http://realtime-router:8000"
+router_key_env = "AGENT_ROUTER_TOKEN"
+route = "stt-fast"
+
+# Bearer token used by the MemoMind plugin (Settings -> API key) and MCP clients.
+client_token_env = "AGENT_CLIENT_TOKEN"
+
+# For bare-metal Tailscale Serve deployments instead of Bearer tokens:
+# listen_host = "127.0.0.1"
+# allow_container_bind = false
+# allowed_logins_env = "ANVIL_AGENT_LOGINS"
+
+[agent.backends.assistant]
+kind = "openai-chat"
+label = "Assistant"
+url = "http://realtime-router:8000"
+model = "assistant-llm"
+key_env = "AGENT_ROUTER_TOKEN"
+
+# Optional: add a Hermes API server backend:
+# [agent.backends.hermes]
+# kind = "hermes-api"
+# label = "Hermes"
+# url = "http://host.docker.internal:8642"
+# key_env = "HERMES_API_KEY"
+# session = "anvil-agent"
+
+# Optional: add a Pi mobile bridge backend:
+# [agent.backends.pi]
+# kind = "pi-web"
+# label = "Pi"
+# url = "http://host.docker.internal:8765"
+# key_env = "PI_WEB_TOKEN"
+# session = "default"

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Note: <meta http-equiv="Content-Security-Policy"> is intentionally omitted to match
+       official MemoMind audio examples because iOS WKWebView's native audio.openCapture
+       bridge throws WKErrorJavaScriptExceptionOccurred under meta CSP. Defense-in-depth is
+       enforced via strict URL validation, plain-text-only rendering, credentials:'omit',
+       and redirect:'error' on every fetch. -->
+  <title>Anvil Agent</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="plugin.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <h1>Anvil Agent</h1>
+        <p class="sub">Your own agents, on your own server</p>
+      </div>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Settings" aria-expanded="false" aria-controls="view-settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </header>
+
+    <!-- MAIN AGENT VIEW -->
+    <section id="view-agent" class="view">
+      <!-- Separate states: glasses link, this app's runtime, and the agent task. -->
+      <section class="card states" aria-label="Status">
+        <div class="state"><span>Glasses</span><b id="st-device" data-tone="muted">Checking</b></div>
+        <div class="state"><span>App</span><b id="st-runtime" data-tone="muted">Starting</b></div>
+        <div class="state"><span>Agent</span><b id="st-agent" data-tone="muted">Setup needed</b></div>
+      </section>
+
+      <section id="setup-banner" class="card setup-card" hidden>
+        <h2>Connect your server</h2>
+        <p class="setup-copy">Point Anvil Agent at your own Hermes / Anvil Agent gateway and optional real-time voice server. Nothing is sent until you configure a server.</p>
+        <div class="row">
+          <button id="btn-open-setup" class="btn-primary" type="button">Configure server</button>
+        </div>
+      </section>
+
+      <section id="agents" class="card" aria-label="Agent" hidden>
+        <h2>Talk to</h2>
+        <div id="agent-list" class="segmented" role="radiogroup" aria-label="Agent"></div>
+      </section>
+
+      <!-- An agent asking for something that needs the wearer's press (captions, recording, a question). -->
+      <section id="request" class="card request" aria-live="polite" hidden>
+        <p id="request-from" class="eyebrow"></p>
+        <p id="request-text" class="request-text"></p>
+        <div class="row">
+          <button id="request-accept" class="btn-primary" type="button">Start</button>
+          <button id="request-decline" class="btn-ghost" type="button">Decline</button>
+        </div>
+      </section>
+
+      <section class="card recorder" aria-label="Voice">
+        <button id="talk" class="record" type="button" data-state="idle" aria-label="Talk" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+          <span class="icon-stop" aria-hidden="true"></span>
+        </button>
+        <p id="status" class="status" role="status">Connecting to the host…</p>
+        <p id="live" class="live" hidden></p>
+        <div class="row">
+          <button id="stop" class="btn-ghost" type="button" hidden>Stop</button>
+          <button id="cancel" class="btn-ghost danger" type="button" hidden>Cancel</button>
+        </div>
+      </section>
+
+      <form id="ask" class="composer">
+        <input id="question" type="text" autocomplete="off" maxlength="4000" placeholder="Type a message" aria-label="Type a message" required disabled>
+        <button id="send" class="btn-primary" type="submit" disabled>Send</button>
+      </form>
+
+      <section class="card" aria-label="Conversation">
+        <h2>Conversation</h2>
+        <ol id="conversation" class="thread" aria-live="polite"></ol>
+        <p class="empty">Press the glasses button, or type above.</p>
+      </section>
+
+      <section class="card hints" aria-label="Glasses controls">
+        <h2>Glasses button</h2>
+        <ul>
+          <li><kbd>Press</kbd>Talk and send · accept a request · next page</li>
+          <li><kbd>Double</kbd>Dismiss a card · decline · previous page</li>
+          <li><kbd>Hold</kbd>Cancel or stop</li>
+        </ul>
+      </section>
+
+      <section aria-label="From your agents">
+        <h2 class="list-title">From your agents</h2>
+        <ol id="notifications" class="memos" aria-live="polite"></ol>
+        <p class="empty">Nothing yet.</p>
+      </section>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" class="view" hidden>
+      <div class="card-head">
+        <h2>Settings</h2>
+        <button id="btn-settings-back" class="btn-ghost" type="button">Done</button>
+      </div>
+
+      <form id="settings-form" class="card form" novalidate>
+        <h2>Agent &amp; Hermes Gateway</h2>
+        <div class="field">
+          <label for="cfg-agent-url">Agent server URL</label>
+          <input id="cfg-agent-url" type="url" inputmode="url" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://agent.example.test" aria-describedby="cfg-agent-url-hint" required>
+          <span id="cfg-agent-url-hint" class="field-hint">HTTPS URL (or <code>http://127.0.0.1</code> for local testing) serving <code>/v1/agents</code>, <code>/v1/agent/turn</code>, and <code>/v1/glasses/*</code>.</span>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="cfg-agent-key">Agent API key (optional)</label>
+            <span id="cfg-agent-key-badge" class="badge" hidden>Configured</span>
+          </div>
+          <div class="row center">
+            <input id="cfg-agent-key" type="password" maxlength="4096" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Optional Bearer token" aria-describedby="cfg-agent-key-hint">
+            <button id="cfg-agent-key-clear" class="btn-ghost danger" type="button" hidden>Clear</button>
+          </div>
+          <span id="cfg-agent-key-hint" class="field-hint">Sent as <code>Authorization: Bearer</code>. Leave blank if your server uses Tailscale identity auth.</span>
+        </div>
+
+        <div class="field">
+          <label for="cfg-default-agent">Default agent ID (optional)</label>
+          <input id="cfg-default-agent" type="text" autocomplete="off" maxlength="128" placeholder="e.g. hermes" aria-describedby="cfg-default-agent-hint">
+          <span id="cfg-default-agent-hint" class="field-hint">Preferred agent when multiple backends are configured on your gateway.</span>
+        </div>
+
+        <hr class="rule">
+
+        <h2>Real-Time Voice / STT &amp; Memo Server</h2>
+        <div class="field">
+          <label for="cfg-voice-url">Voice / STT server URL (optional)</label>
+          <input id="cfg-voice-url" type="url" inputmode="url" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave blank to use Agent server URL" aria-describedby="cfg-voice-url-hint">
+          <span id="cfg-voice-url-hint" class="field-hint">Separate server for live speech-to-text previews (<code>/v1/memos/preview</code>) during push-to-talk/captions and saved voice memos or meeting minutes (<code>/v1/memos</code>).</span>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="cfg-voice-key">Voice API key (optional)</label>
+            <span id="cfg-voice-key-badge" class="badge" hidden>Configured</span>
+          </div>
+          <div class="row center">
+            <input id="cfg-voice-key" type="password" maxlength="4096" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Optional Bearer token for voice server">
+            <button id="cfg-voice-key-clear" class="btn-ghost danger" type="button" hidden>Clear</button>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input id="cfg-remember-keys" type="checkbox">
+          <span>
+            <strong>Remember API keys in app storage</strong>
+            <span class="field-hint">Off by default (session-only in memory). When enabled, keys are saved in this MemoMind account's isolated plugin storage. Keep long-lived keys on your server when possible.</span>
+          </span>
+        </label>
+
+        <p id="cfg-feedback" class="cfg-feedback" role="status" hidden></p>
+
+        <div class="row end center">
+          <button id="cfg-reset" class="btn-ghost danger" type="button">Reset</button>
+          <button id="cfg-test" class="btn-ghost" type="button">Test connection</button>
+          <button id="cfg-save" class="btn-primary" type="submit">Save &amp; connect</button>
+        </div>
+      </form>
+
+      <section class="card about-card">
+        <h2>Privacy &amp; Device Terms</h2>
+        <p class="field-hint">Audio and text go only to the servers you configure above. Nothing is sent to MemoMind or a third-party cloud. Agents cannot open the microphone without your button press, and smart-glasses audio/transcripts must never be used to train or evaluate models.</p>
+      </section>
+    </section>
+
+    <footer id="foot" class="foot">Configure your own server in Settings. Nothing is sent until you connect. Agents can't start the microphone without your press.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
