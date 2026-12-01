@@ -21,7 +21,7 @@ If you already operate an **Anvil Serving** gateway, you can skip the bundled `r
 
 ## Option A: Docker Compose (Recommended)
 
-1. Copy [deploy/router.example.toml](../deploy/router.example.toml), [deploy/agent.example.toml](../deploy/agent.example.toml), and [deploy/env.example](../deploy/env.example) into `~/.config/anvil-agent/` (`chmod 700` on the directory, `chmod 600` on `runtime.env`).
+1. Copy [router.example.toml](https://github.com/fakoli/anvil-agent/blob/main/deploy/router.example.toml), [agent.example.toml](https://github.com/fakoli/anvil-agent/blob/main/deploy/agent.example.toml), and [env.example](https://github.com/fakoli/anvil-agent/blob/main/deploy/env.example) into `~/.config/anvil-agent/` (`chmod 700` on the directory, `chmod 600` on `runtime.env`).
 2. Update `router.toml` with your STT and LLM upstream URLs, and optionally uncomment the `hermes-api` or `pi-web` sections in `agent.toml`.
 3. Launch the stack:
    ```sh

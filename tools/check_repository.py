@@ -10,7 +10,7 @@ import subprocess
 
 DENIED_DIRS = {
     "private", "datasets", "checkpoints", "outputs", "credentials", "secrets",
-    ".build", "node_modules", "__pycache__", "target", "dist", "vendor",
+    ".build", "node_modules", "__pycache__", "target", "dist", "site", "vendor",
 }
 DENIED_SUFFIXES = {
     ".wav", ".aiff", ".mp3", ".m4a", ".ogg", ".opus", ".mmpkg", ".gmp",

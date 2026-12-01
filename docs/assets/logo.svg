@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Anvil Agent logo">
+  <defs>
+    <radialGradient id="agent-bg" cx="35%" cy="22%" r="85%">
+      <stop offset="0%" stop-color="#192421"/>
+      <stop offset="60%" stop-color="#0f1513"/>
+      <stop offset="100%" stop-color="#080b0a"/>
+    </radialGradient>
+    <linearGradient id="agent-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="agent-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6ee7b7"/>
+      <stop offset="48%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0d6e5d"/>
+    </linearGradient>
+    <linearGradient id="agent-lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle badge -->
+  <rect x="10" y="10" width="236" height="236" rx="54" fill="url(#agent-bg)" stroke="url(#agent-rim)" stroke-width="3.5"/>
+  <rect x="18" y="18" width="220" height="220" rx="46" fill="none" stroke="#34d399" stroke-opacity="0.16" stroke-width="1.5"/>
+
+  <!-- Smart-glasses silhouette with glowing HUD pulse -->
+  <g>
+    <!-- Left and right lenses -->
+    <rect x="52" y="64" width="62" height="44" rx="14" fill="url(#agent-lens)" stroke="#ecfdf5" stroke-width="5"/>
+    <rect x="142" y="64" width="62" height="44" rx="14" fill="url(#agent-lens)" stroke="#ecfdf5" stroke-width="5"/>
+    <!-- Bridge & temple tips -->
+    <path d="M114 82 Q128 74 142 82" fill="none" stroke="#ecfdf5" stroke-width="5" stroke-linecap="round"/>
+    <line x1="42" y1="78" x2="52" y2="78" stroke="#ecfdf5" stroke-width="5" stroke-linecap="round"/>
+    <line x1="204" y1="78" x2="214" y2="78" stroke="#ecfdf5" stroke-width="5" stroke-linecap="round"/>
+    <!-- Left lens: live voice wave bars -->
+    <line x1="71" y1="81" x2="71" y2="91" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="83" y1="75" x2="83" y2="97" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="95" y1="81" x2="95" y2="91" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Right lens: HUD card lines + signal dot -->
+    <circle cx="158" cy="80" r="4" fill="#34d399"/>
+    <line x1="168" y1="80" x2="190" y2="80" stroke="#ecfdf5" stroke-width="3.8" stroke-linecap="round" opacity="0.9"/>
+    <line x1="156" y1="92" x2="184" y2="92" stroke="#6ee7b7" stroke-width="3.4" stroke-linecap="round" opacity="0.75"/>
+  </g>
+
+  <!-- Cohesive geometric Anvil (shared family geometry) -->
+  <path d="M48 134 C58 134 74 134 86 134 L182 134 C194 134 205 137 212 143 C200 154 185 161 168 162 L156 162 C152 170 155 180 165 187 L174 193 C177 195 176 200 172 200 L84 200 C80 200 79 195 82 193 L91 187 C101 180 104 170 100 162 L88 162 C68 161 54 151 44 138 C42 135.5 44.5 134 48 134 Z" fill="url(#agent-teal)"/>
+
+  <!-- Crisp top highlight on anvil face -->
+  <path d="M84 138.5 L182 138.5" stroke="#ecfdf5" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Subtle base plinth line -->
+  <rect x="78" y="205" width="100" height="4.5" rx="2.25" fill="#10b981" opacity="0.34"/>
+</svg>

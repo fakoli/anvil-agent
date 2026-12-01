@@ -1,6 +1,29 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="Anvil Agent logo" width="128">
+
 # Anvil Agent
 
-Self-hosted voice agent gateway, MCP smart-glasses bridge (`memomind_glasses`), real-time STT/LLM capability router, and MemoMind One smart-glasses plugin.
+**Self-hosted voice agent gateway, MCP `memomind_glasses` bridge, real-time STT/LLM capability router, and MemoMind One smart-glasses plugin.**
+
+[![Source checks](https://github.com/fakoli/anvil-agent/actions/workflows/checks.yml/badge.svg)](https://github.com/fakoli/anvil-agent/actions/workflows/checks.yml)
+[![Docs](https://github.com/fakoli/anvil-agent/actions/workflows/docs.yml/badge.svg)](https://github.com/fakoli/anvil-agent/actions/workflows/docs.yml)
+[![Docs Site](https://img.shields.io/badge/docs-fakoli.github.io%2Fanvil--agent-10b981?logo=materialformkdocs&logoColor=white)](https://fakoli.github.io/anvil-agent/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/server-Python%203.11%2B%20stdlib-3776ab?logo=python&logoColor=white)](server/pyproject.toml)
+[![MCP](https://img.shields.io/badge/MCP-memomind__glasses-0d9488)](docs/mcp-glasses.md)
+[![MemoMind One](https://img.shields.io/badge/MemoMind%20One-v0.3.0-111111)](memomind/manifest.json)
+
+[Documentation](https://fakoli.github.io/anvil-agent/) ·
+[Getting Started](docs/getting-started.md) ·
+[Deployment](docs/deployment.md) ·
+[MemoMind Plugin](docs/memomind-plugin.md) ·
+[MCP Glasses Control](docs/mcp-glasses.md) ·
+[API Reference](docs/api.md)
+
+</div>
+
+---
 
 Speak or type from your **MemoMind One** smart glasses to any self-hosted AI agent — **Hermes**, **Pi**, or any **OpenAI-compatible LLM** (Ollama, vLLM, SGLang, llama.cpp, OpenAI) — and let your agents send notifications, teleprompter pages, live captions, or quick questions back to your glasses HUD over **MCP (`POST /mcp`)**.
 
